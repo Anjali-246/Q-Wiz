@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="leaderboard-container">
+        <h2>Leaderboard</h2>
+        <ul id="leaderboard"></ul>
+        <button onclick="window.location.href='index.html'">Play Again</button>
+        <button onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+
+    <script>
+        let leaderboard = JSON.parse(localStorage.getItem("leaderboard") || "[]");
+        leaderboard.sort((a, b) => b.score - a.score);
+        let leaderboardList = document.getElementById("leaderboard");
+        leaderboard.forEach(entry => {
+            let listItem = document.createElement("li");
+            listItem.innerText = `${entry.name} - ${entry.score} points`;
+            leaderboardList.appendChild(listItem);
+        });
+
+        function restartQuiz() {
+            localStorage.removeItem("quizScore");
+            window.location.href = 'quiz.html';
+        }
+        // function clearLeaderboard() {
+        //     localStorage.removeItem("leaderboard");
+        //     window.location.reload();
+        // }
+    </script>
+</body>
+</html>
